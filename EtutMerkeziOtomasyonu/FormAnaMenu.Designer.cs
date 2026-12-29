@@ -34,6 +34,8 @@
             this.btnOgrenci = new System.Windows.Forms.Button();
             this.btnSinif = new System.Windows.Forms.Button();
             this.btnOdeme = new System.Windows.Forms.Button();
+            this.btnRapor = new System.Windows.Forms.Button();
+            this.btnYonetim = new System.Windows.Forms.Button();
             this.btnCikis = new System.Windows.Forms.Button();
             this.grpMenu.SuspendLayout();
             this.SuspendLayout();
@@ -63,13 +65,15 @@
             // grpMenu
             // 
             this.grpMenu.Controls.Add(this.btnCikis);
+            this.grpMenu.Controls.Add(this.btnYonetim);
+            this.grpMenu.Controls.Add(this.btnRapor);
             this.grpMenu.Controls.Add(this.btnOdeme);
             this.grpMenu.Controls.Add(this.btnSinif);
             this.grpMenu.Controls.Add(this.btnOgrenci);
             this.grpMenu.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.grpMenu.Location = new System.Drawing.Point(40, 86);
             this.grpMenu.Name = "grpMenu";
-            this.grpMenu.Size = new System.Drawing.Size(400, 295);
+            this.grpMenu.Size = new System.Drawing.Size(400, 419);
             this.grpMenu.TabIndex = 2;
             this.grpMenu.TabStop = false;
             this.grpMenu.Text = "Modüller";
@@ -110,14 +114,38 @@
             this.btnOdeme.UseVisualStyleBackColor = false;
             this.btnOdeme.Click += new System.EventHandler(this.btnOdeme_Click);
             // 
+            // btnRapor
+            // 
+            this.btnRapor.BackColor = System.Drawing.Color.Plum;
+            this.btnRapor.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnRapor.Location = new System.Drawing.Point(30, 218);
+            this.btnRapor.Name = "btnRapor";
+            this.btnRapor.Size = new System.Drawing.Size(340, 48);
+            this.btnRapor.TabIndex = 3;
+            this.btnRapor.Text = "RAPORLAR";
+            this.btnRapor.UseVisualStyleBackColor = false;
+            this.btnRapor.Click += new System.EventHandler(this.btnRapor_Click);
+            // 
+            // btnYonetim
+            // 
+            this.btnYonetim.BackColor = System.Drawing.Color.LightSalmon;
+            this.btnYonetim.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnYonetim.Location = new System.Drawing.Point(30, 280);
+            this.btnYonetim.Name = "btnYonetim";
+            this.btnYonetim.Size = new System.Drawing.Size(340, 48);
+            this.btnYonetim.TabIndex = 4;
+            this.btnYonetim.Text = "YÖNETİM / YEDEKLEME";
+            this.btnYonetim.UseVisualStyleBackColor = false;
+            this.btnYonetim.Click += new System.EventHandler(this.btnYonetim_Click);
+            // 
             // btnCikis
             // 
             this.btnCikis.BackColor = System.Drawing.Color.LightCoral;
             this.btnCikis.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btnCikis.Location = new System.Drawing.Point(30, 228);
+            this.btnCikis.Location = new System.Drawing.Point(30, 352);
             this.btnCikis.Name = "btnCikis";
             this.btnCikis.Size = new System.Drawing.Size(340, 44);
-            this.btnCikis.TabIndex = 3;
+            this.btnCikis.TabIndex = 5;
             this.btnCikis.Text = "GÜVENLİ ÇIKIŞ";
             this.btnCikis.UseVisualStyleBackColor = false;
             this.btnCikis.Click += new System.EventHandler(this.btnCikis_Click);
@@ -127,7 +155,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.ClientSize = new System.Drawing.Size(480, 405);
+            this.ClientSize = new System.Drawing.Size(480, 529);
             this.Controls.Add(this.grpMenu);
             this.Controls.Add(this.lblKullanici);
             this.Controls.Add(this.label1);
@@ -152,6 +180,8 @@
         private System.Windows.Forms.Button btnOgrenci;
         private System.Windows.Forms.Button btnSinif;
         private System.Windows.Forms.Button btnOdeme;
+        private System.Windows.Forms.Button btnRapor;
+        private System.Windows.Forms.Button btnYonetim;
         private System.Windows.Forms.Button btnCikis;
     }
 }

@@ -16,6 +16,8 @@ namespace EtutMerkeziOtomasyonu
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            if (!DAL.Baglanti.BaglantiKur())
+                return;
             Application.Run(new Form1());
         }
     }

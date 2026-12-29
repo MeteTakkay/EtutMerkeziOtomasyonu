@@ -61,7 +61,7 @@
             this.label1.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label1.Location = new System.Drawing.Point(15, 15);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(375, 25);
+            this.label1.Size = new System.Drawing.Size(428, 32);
             this.label1.TabIndex = 0;
             this.label1.Text = "KURS KAYIT VE TAHSİLAT YÖNETİMİ";
             // 
@@ -76,6 +76,7 @@
             this.dgvKayitlar.Name = "dgvKayitlar";
             this.dgvKayitlar.ReadOnly = true;
             this.dgvKayitlar.RowHeadersVisible = false;
+            this.dgvKayitlar.RowHeadersWidth = 51;
             this.dgvKayitlar.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvKayitlar.Size = new System.Drawing.Size(735, 425);
             this.dgvKayitlar.TabIndex = 1;
@@ -99,68 +100,34 @@
             this.grpKayit.TabStop = false;
             this.grpKayit.Text = "Yeni Kurs Kaydı Oluştur";
             // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(15, 33);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(75, 15);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "Öğrenci Seç:";
-            // 
-            // cmbOgrenci
-            // 
-            this.cmbOgrenci.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbOgrenci.FormattingEnabled = true;
-            this.cmbOgrenci.Location = new System.Drawing.Point(115, 30);
-            this.cmbOgrenci.Name = "cmbOgrenci";
-            this.cmbOgrenci.Size = new System.Drawing.Size(212, 23);
-            this.cmbOgrenci.TabIndex = 1;
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(15, 71);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(56, 15);
-            this.label7.TabIndex = 2;
-            this.label7.Text = "Sınıf Seç:";
-            // 
             // cmbSinif
             // 
             this.cmbSinif.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbSinif.FormattingEnabled = true;
             this.cmbSinif.Location = new System.Drawing.Point(115, 68);
             this.cmbSinif.Name = "cmbSinif";
-            this.cmbSinif.Size = new System.Drawing.Size(212, 23);
+            this.cmbSinif.Size = new System.Drawing.Size(212, 28);
             this.cmbSinif.TabIndex = 3;
             // 
-            // label3
+            // label7
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(15, 109);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(80, 15);
-            this.label3.TabIndex = 4;
-            this.label3.Text = "Toplam Ücret:";
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(15, 71);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(68, 20);
+            this.label7.TabIndex = 2;
+            this.label7.Text = "Sınıf Seç:";
             // 
-            // numUcret
+            // btnKayitSil
             // 
-            this.numUcret.Location = new System.Drawing.Point(115, 106);
-            this.numUcret.Maximum = new decimal(new int[] {
-            1000000,
-            0,
-            0,
-            0});
-            this.numUcret.Name = "numUcret";
-            this.numUcret.Size = new System.Drawing.Size(212, 23);
-            this.numUcret.TabIndex = 5;
-            this.numUcret.ThousandsSeparator = true;
-            this.numUcret.Value = new decimal(new int[] {
-            50000,
-            0,
-            0,
-            0});
+            this.btnKayitSil.BackColor = System.Drawing.Color.LightCoral;
+            this.btnKayitSil.Location = new System.Drawing.Point(177, 148);
+            this.btnKayitSil.Name = "btnKayitSil";
+            this.btnKayitSil.Size = new System.Drawing.Size(150, 35);
+            this.btnKayitSil.TabIndex = 7;
+            this.btnKayitSil.Text = "Kaydı Sil";
+            this.btnKayitSil.UseVisualStyleBackColor = false;
+            this.btnKayitSil.Click += new System.EventHandler(this.btnKayitSil_Click);
             // 
             // btnKayitEkle
             // 
@@ -173,16 +140,50 @@
             this.btnKayitEkle.UseVisualStyleBackColor = false;
             this.btnKayitEkle.Click += new System.EventHandler(this.btnKayitEkle_Click);
             // 
-            // btnKayitSil
+            // numUcret
             // 
-            this.btnKayitSil.BackColor = System.Drawing.Color.LightCoral;
-            this.btnKayitSil.Location = new System.Drawing.Point(177, 148);
-            this.btnKayitSil.Name = "btnKayitSil";
-            this.btnKayitSil.Size = new System.Drawing.Size(150, 35);
-            this.btnKayitSil.TabIndex = 7;
-            this.btnKayitSil.Text = "Kaydı Sil";
-            this.btnKayitSil.UseVisualStyleBackColor = false;
-            this.btnKayitSil.Click += new System.EventHandler(this.btnKayitSil_Click);
+            this.numUcret.Location = new System.Drawing.Point(115, 106);
+            this.numUcret.Maximum = new decimal(new int[] {
+            1000000,
+            0,
+            0,
+            0});
+            this.numUcret.Name = "numUcret";
+            this.numUcret.Size = new System.Drawing.Size(212, 27);
+            this.numUcret.TabIndex = 5;
+            this.numUcret.ThousandsSeparator = true;
+            this.numUcret.Value = new decimal(new int[] {
+            50000,
+            0,
+            0,
+            0});
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(15, 109);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(101, 20);
+            this.label3.TabIndex = 4;
+            this.label3.Text = "Toplam Ücret:";
+            // 
+            // cmbOgrenci
+            // 
+            this.cmbOgrenci.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbOgrenci.FormattingEnabled = true;
+            this.cmbOgrenci.Location = new System.Drawing.Point(115, 30);
+            this.cmbOgrenci.Name = "cmbOgrenci";
+            this.cmbOgrenci.Size = new System.Drawing.Size(212, 28);
+            this.cmbOgrenci.TabIndex = 1;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(15, 33);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(91, 20);
+            this.label2.TabIndex = 0;
+            this.label2.Text = "Öğrenci Seç:";
             // 
             // grpTahsilat
             // 
@@ -202,70 +203,16 @@
             this.grpTahsilat.TabStop = false;
             this.grpTahsilat.Text = "Tahsilat && Ödeme İşlemleri";
             // 
-            // label4
+            // btnGecmis
             // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(15, 28);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(83, 15);
-            this.label4.TabIndex = 0;
-            this.label4.Text = "Seçili Öğrenci:";
-            // 
-            // lblSeciliOgrenci
-            // 
-            this.lblSeciliOgrenci.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.lblSeciliOgrenci.Location = new System.Drawing.Point(112, 28);
-            this.lblSeciliOgrenci.Name = "lblSeciliOgrenci";
-            this.lblSeciliOgrenci.Size = new System.Drawing.Size(218, 36);
-            this.lblSeciliOgrenci.TabIndex = 1;
-            this.lblSeciliOgrenci.Text = "(Tablodan bir kayıt seçin)";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(15, 74);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(67, 15);
-            this.label5.TabIndex = 2;
-            this.label5.Text = "Kalan Borç:";
-            // 
-            // lblKalanBorc
-            // 
-            this.lblKalanBorc.AutoSize = true;
-            this.lblKalanBorc.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.lblKalanBorc.ForeColor = System.Drawing.Color.Crimson;
-            this.lblKalanBorc.Location = new System.Drawing.Point(112, 70);
-            this.lblKalanBorc.Name = "lblKalanBorc";
-            this.lblKalanBorc.Size = new System.Drawing.Size(62, 20);
-            this.lblKalanBorc.TabIndex = 3;
-            this.lblKalanBorc.Text = "0,00 TL";
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(15, 113);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(81, 15);
-            this.label6.TabIndex = 4;
-            this.label6.Text = "Ödeme Tutarı:";
-            // 
-            // numTahsilatTutar
-            // 
-            this.numTahsilatTutar.Location = new System.Drawing.Point(115, 110);
-            this.numTahsilatTutar.Maximum = new decimal(new int[] {
-            1000000,
-            0,
-            0,
-            0});
-            this.numTahsilatTutar.Name = "numTahsilatTutar";
-            this.numTahsilatTutar.Size = new System.Drawing.Size(212, 23);
-            this.numTahsilatTutar.TabIndex = 5;
-            this.numTahsilatTutar.ThousandsSeparator = true;
-            this.numTahsilatTutar.Value = new decimal(new int[] {
-            10000,
-            0,
-            0,
-            0});
+            this.btnGecmis.BackColor = System.Drawing.Color.LightGray;
+            this.btnGecmis.Location = new System.Drawing.Point(190, 155);
+            this.btnGecmis.Name = "btnGecmis";
+            this.btnGecmis.Size = new System.Drawing.Size(137, 36);
+            this.btnGecmis.TabIndex = 7;
+            this.btnGecmis.Text = "Ödeme Geçmişi / Sil";
+            this.btnGecmis.UseVisualStyleBackColor = false;
+            this.btnGecmis.Click += new System.EventHandler(this.btnGecmis_Click);
             // 
             // btnTahsilatYap
             // 
@@ -278,20 +225,75 @@
             this.btnTahsilatYap.UseVisualStyleBackColor = false;
             this.btnTahsilatYap.Click += new System.EventHandler(this.btnTahsilatYap_Click);
             // 
-            // btnGecmis
+            // numTahsilatTutar
             // 
-            this.btnGecmis.BackColor = System.Drawing.Color.LightGray;
-            this.btnGecmis.Location = new System.Drawing.Point(190, 155);
-            this.btnGecmis.Name = "btnGecmis";
-            this.btnGecmis.Size = new System.Drawing.Size(137, 36);
-            this.btnGecmis.TabIndex = 7;
-            this.btnGecmis.Text = "Ödeme Geçmişi";
-            this.btnGecmis.UseVisualStyleBackColor = false;
-            this.btnGecmis.Click += new System.EventHandler(this.btnGecmis_Click);
+            this.numTahsilatTutar.Location = new System.Drawing.Point(115, 110);
+            this.numTahsilatTutar.Maximum = new decimal(new int[] {
+            1000000,
+            0,
+            0,
+            0});
+            this.numTahsilatTutar.Name = "numTahsilatTutar";
+            this.numTahsilatTutar.Size = new System.Drawing.Size(212, 27);
+            this.numTahsilatTutar.TabIndex = 5;
+            this.numTahsilatTutar.ThousandsSeparator = true;
+            this.numTahsilatTutar.Value = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.numTahsilatTutar.ValueChanged += new System.EventHandler(this.numTahsilatTutar_ValueChanged);
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(15, 113);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(103, 20);
+            this.label6.TabIndex = 4;
+            this.label6.Text = "Ödeme Tutarı:";
+            // 
+            // lblKalanBorc
+            // 
+            this.lblKalanBorc.AutoSize = true;
+            this.lblKalanBorc.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblKalanBorc.ForeColor = System.Drawing.Color.Crimson;
+            this.lblKalanBorc.Location = new System.Drawing.Point(112, 70);
+            this.lblKalanBorc.Name = "lblKalanBorc";
+            this.lblKalanBorc.Size = new System.Drawing.Size(76, 25);
+            this.lblKalanBorc.TabIndex = 3;
+            this.lblKalanBorc.Text = "0,00 TL";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(15, 74);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(83, 20);
+            this.label5.TabIndex = 2;
+            this.label5.Text = "Kalan Borç:";
+            // 
+            // lblSeciliOgrenci
+            // 
+            this.lblSeciliOgrenci.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblSeciliOgrenci.Location = new System.Drawing.Point(112, 28);
+            this.lblSeciliOgrenci.Name = "lblSeciliOgrenci";
+            this.lblSeciliOgrenci.Size = new System.Drawing.Size(218, 36);
+            this.lblSeciliOgrenci.TabIndex = 1;
+            this.lblSeciliOgrenci.Text = "(Tablodan bir kayıt seçin)";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(15, 28);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(103, 20);
+            this.label4.TabIndex = 0;
+            this.label4.Text = "Seçili Öğrenci:";
             // 
             // FormKayitTahsilat
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.WhiteSmoke;
             this.ClientSize = new System.Drawing.Size(1126, 498);

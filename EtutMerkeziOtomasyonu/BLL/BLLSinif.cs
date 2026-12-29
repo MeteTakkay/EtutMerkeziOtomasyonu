@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using EtutMerkeziOtomasyonu.DAL;
 using EtutMerkeziOtomasyonu.Entity;
 
@@ -16,6 +17,9 @@ namespace EtutMerkeziOtomasyonu.BLL
         // 2. Yeni Sınıf Ekleme ve İş Kuralları
         public static string SinifEkle(EntitySinif p)
         {
+            string yetkiHatasi = BLLYetki.YetkiHatasi("Siniflar", YetkiIslem.Ekleme);
+            if (yetkiHatasi != "") return yetkiHatasi;
+
             if (string.IsNullOrWhiteSpace(p.SinifAdi) || p.SinifAdi.Trim().Length < 2)
             {
                 return "Sınıf adı en az 2 karakter olmalı ve boş bırakılamaz!";
@@ -39,6 +43,9 @@ namespace EtutMerkeziOtomasyonu.BLL
         // 3. Sınıf Güncelleme ve İş Kuralları
         public static string SinifGuncelle(EntitySinif p)
         {
+            string yetkiHatasi = BLLYetki.YetkiHatasi("Siniflar", YetkiIslem.Guncelleme);
+            if (yetkiHatasi != "") return yetkiHatasi;
+
             if (p.SinifID <= 0)
             {
                 return "Lütfen güncellenecek sınıfı tablodan seçiniz!";
@@ -65,13 +72,11 @@ namespace EtutMerkeziOtomasyonu.BLL
         }
 
         // 4. Sınıf Silme ve Güvenlik Kuralları
-        public static string SinifSil(int sinifId, string kullaniciRolu)
+        public static string SinifSil(int sinifId)
         {
             // Kural 1: Yetki Kontrolü
-            if (kullaniciRolu != "Yonetici")
-            {
-                return "Sınıf silme yetkisi sadece 'Yönetici' rolündeki kullanıcılara aittir!";
-            }
+            string yetkiHatasi = BLLYetki.YetkiHatasi("Siniflar", YetkiIslem.Silme);
+            if (yetkiHatasi != "") return yetkiHatasi;
 
             // Kural 2: İlişkisel Bütünlük Kontrolü (Öğrencisi olan sınıf silinemez)
             if (DALSinif.SiniftaOgrenciVarMi(sinifId))
@@ -81,6 +86,11 @@ namespace EtutMerkeziOtomasyonu.BLL
 
             int sonuc = DALSinif.SinifSil(sinifId);
             return sonuc > 0 ? "" : "Sınıf silinirken bir hata oluştu!";
+        }
+
+        public static DataTable SinifDolulukRaporu()
+        {
+            return DALSinif.SinifDolulukRaporu();
         }
     }
 }
